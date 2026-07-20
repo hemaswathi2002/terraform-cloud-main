@@ -32,6 +32,7 @@ module "dev_elb_1" {
 module "dev_elb_1_public" {
   source  = "app.terraform.io/hemaswathi_devsecops/elb/modules"
   version = "1.0.0"
+  environment     = module.dev_vpc_1.environment
   nlbname         = "dev-nlb-public"
   subnets         = module.dev_vpc_1.public_subnets_id
   tgname          = "dev-nlb-tg-public"
